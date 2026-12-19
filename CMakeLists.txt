@@ -24,7 +24,8 @@ file(GLOB_RECURSE SOURCES
 
 # Executável
 add_executable(LogicGatesSandbox ${SOURCES}
-        src/main.cpp)
+        src/main.cpp
+        src/Core/Application.cpp)
 
 # Bibliotecas
 target_link_libraries(LogicGatesSandbox PRIVATE
