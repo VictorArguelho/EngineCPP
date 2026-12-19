@@ -8,8 +8,8 @@
 class Application {
 public:
     Application(
-        std::uint32_t windowSizeX,
-        std::uint32_t windowSizeY,
+        unsigned int  windowSizeX,
+        unsigned int windowSizeY,
         const std::string& windowName
     );
 

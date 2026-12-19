@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.21)
 
 project(LogicGatesSandbox
-        VERSION 1.0.0
+        VERSION 0.1.0
         LANGUAGES CXX
 )
 
@@ -23,9 +23,17 @@ file(GLOB_RECURSE SOURCES
 )
 
 # Executável
-add_executable(LogicGatesSandbox ${SOURCES}
-        src/main.cpp
-        src/Core/Application.cpp)
+add_executable(LogicGatesSandbox ${SOURCES})
+
+# Configurações do executável
+set_target_properties(LogicGatesSandbox PROPERTIES
+        RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}"
+        VS_DEBUGGER_WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}"
+)
+
+# Copiar assets para a pasta de build
+file(COPY ${CMAKE_SOURCE_DIR}/assets
+        DESTINATION ${CMAKE_BINARY_DIR})
 
 # Bibliotecas
 target_link_libraries(LogicGatesSandbox PRIVATE

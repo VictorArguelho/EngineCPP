@@ -1,4 +1,5 @@
 #include <Core/Application.hpp>
+#include "Graphics/TextureManager.hpp"
 
 int main() {
     Application application(
