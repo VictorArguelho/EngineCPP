@@ -1,5 +1,6 @@
 #include "Graphics/Sprite.hpp"
 
+#include "Graphics/SpritesManager.hpp"
 #include "Graphics/TextureManager.hpp"
 
 Sprite::Sprite(const std::string &textureId)
@@ -30,6 +31,10 @@ sf::Angle Sprite::getRotation() const {
 
 void Sprite::setRotation(const sf::Angle rotation) {
     m_sprite.setRotation(rotation);
+}
+
+const sf::Sprite& Sprite::getSprite() const {
+    return m_sprite;
 }
 
 sf::FloatRect Sprite::getBounds() const {

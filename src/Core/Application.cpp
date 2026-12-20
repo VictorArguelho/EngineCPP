@@ -1,36 +1,42 @@
 #include "Core/Application.hpp"
+#include "Graphics/SpritesManager.hpp"
 
 Application::Application(
     const std::uint32_t windowSizeX,
     const std::uint32_t windowSizeY,
     const std::string& windowName
 )
-    : window(
+    : m_window(
         sf::VideoMode({windowSizeX, windowSizeY}),
         windowName
     ) {
 }
 
 void Application::run() {
-    while (window.isOpen()) {
+    while (m_window.isOpen()) {
         processEvents();
+
+        if (!m_window.isOpen()) {
+            break;
+        }
+
         update();
 
-        window.clear(sf::Color::Black);
-        render();
-        window.display();
+        m_window.clear(sf::Color::Black);
+        SpritesManager::drawSprites(m_window);
+        m_window.display();
     }
 }
 
 void Application::processEvents() {
-    while (const std::optional event = window.pollEvent()) {
+    while (const std::optional event = m_window.pollEvent()) {
         processEvent(*event);
     }
 }
 
 void Application::processEvent(const sf::Event& event) {
     if (event.is<sf::Event::Closed>()) {
-        window.close();
+        m_window.close();
     }
 }
 

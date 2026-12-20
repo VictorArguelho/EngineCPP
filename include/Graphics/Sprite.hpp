@@ -6,7 +6,7 @@
 
 class Sprite {
     public:
-        Sprite(const std::string& textureId);
+        explicit Sprite(const std::string& textureId);
 
         sf::Vector2f getPosition() const;
         void setPosition(sf::Vector2f position);
@@ -17,6 +17,7 @@ class Sprite {
         sf::Angle getRotation() const;
         void setRotation(sf::Angle rotation);
 
+        const sf::Sprite& getSprite() const;
         sf::FloatRect getBounds() const;
 
     private:

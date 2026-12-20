@@ -16,7 +16,7 @@ public:
     void run();
 
 private:
-    sf::RenderWindow window;
+    sf::RenderWindow m_window;
 
     void processEvents();
     void processEvent(const sf::Event& event);

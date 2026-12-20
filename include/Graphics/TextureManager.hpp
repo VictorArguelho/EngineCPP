@@ -11,5 +11,5 @@ class TextureManager {
         static const sf::Texture* get(const std::string& id);
 
     private:
-        static std::unordered_map<std::string, sf::Texture> m_textures;
+        inline static std::unordered_map<std::string, sf::Texture> m_textures;
 };
