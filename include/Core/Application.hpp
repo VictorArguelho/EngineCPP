@@ -17,8 +17,8 @@ public:
 
 private:
     sf::RenderWindow m_window;
+    float m_mouseWheelDelta = 0.0f;
 
     void processEvents();
     void processEvent(const sf::Event& event);
-    void update();
 };
