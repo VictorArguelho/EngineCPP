@@ -15,7 +15,19 @@ void SpritesManager::destroySprite(Sprite *sprite) {
     });
 }
 
-void SpritesManager::drawSprites(sf::RenderWindow &window) {
+void SpritesManager::flagSort() {
+    m_needSort = true;
+}
+
+void SpritesManager::drawSprites(sf::RenderWindow& window) {
+    if (m_needSort) {
+        std::ranges::sort(m_sprites, [](const auto& a, const auto& b) {
+            return a->getLayer() < b->getLayer();
+        });
+
+        m_needSort = false;
+    }
+
     for (const auto& element : m_sprites) {
         window.draw(element->getSprite());
     }

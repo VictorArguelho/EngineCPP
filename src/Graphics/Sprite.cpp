@@ -9,6 +9,20 @@ Sprite::Sprite(const std::string &textureId)
     ) {
 }
 
+int Sprite::getLayer() const {
+    return m_layer;
+}
+
+void Sprite::setLayer(const int layer) {
+    if (m_layer == layer) {
+        return;
+    }
+
+    m_layer = layer;
+
+    SpritesManager::flagSort();
+}
+
 sf::Vector2f Sprite::getPosition() const {
     return m_sprite.getPosition();
 }
@@ -31,6 +45,24 @@ sf::Angle Sprite::getRotation() const {
 
 void Sprite::setRotation(const sf::Angle rotation) {
     m_sprite.setRotation(rotation);
+}
+
+sf::Color Sprite::getColor() const {
+    return m_sprite.getColor();
+}
+
+void Sprite::setColor(const sf::Color color) {
+    m_sprite.setColor(color);
+}
+
+void Sprite::setTexture(const std::string& textureId) {
+    const sf::Texture* texture = TextureManager::get(textureId);
+
+    if (texture == nullptr) {
+        return;
+    }
+
+    m_sprite.setTexture(*texture, true);
 }
 
 const sf::Sprite& Sprite::getSprite() const {
