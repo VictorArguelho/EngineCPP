@@ -1,7 +1,5 @@
 #include "Core/Application.hpp"
 
-#include <iostream>
-
 #include "Core/Time.hpp"
 #include "Core/Input/Input.hpp"
 #include "Engine/Engine.hpp"

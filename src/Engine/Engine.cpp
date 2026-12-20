@@ -3,14 +3,12 @@
 #include <iostream>
 
 #include "Core/Time.hpp"
-#include "Core/Input/Input.hpp"
 #include "Engine/ObjectsManager.hpp"
-#include "Engine/Renderer.hpp"
-#include "Graphics/Sprite.hpp"
-#include "Graphics/SpritesManager.hpp"
+#include "Game/GameStarter.hpp"
 #include "Graphics/TextureManager.hpp"
 
 void Engine::start() {
+    GameStarter::start();
     ObjectsManager::start();
 }
 
