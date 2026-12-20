@@ -6,7 +6,7 @@ project(LogicGatesSandbox
 )
 
 # Configurações do C++
-set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
@@ -24,7 +24,8 @@ file(GLOB_RECURSE SOURCES
 
 # Executável
 add_executable(LogicGatesSandbox ${SOURCES}
-        src/Graphics/Sprite.cpp)
+        src/Graphics/Sprite.cpp
+        src/Graphics/SPritesManager.cpp)
 
 # Configurações do executável
 set_target_properties(LogicGatesSandbox PROPERTIES
