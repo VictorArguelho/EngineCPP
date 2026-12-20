@@ -28,7 +28,11 @@ add_executable(LogicGatesSandbox ${SOURCES}
         src/Graphics/SPritesManager.cpp
         src/Core/Time.cpp
         src/Core/Input.cpp
-        src/Engine/Engine.cpp)
+        src/Engine/Engine.cpp
+        src/Engine/ObjectsManager.cpp
+        src/Engine/Object.cpp
+        src/Engine/Component.cpp
+        src/Engine/Renderer.cpp)
 
 # Configurações do executável
 set_target_properties(LogicGatesSandbox PROPERTIES
