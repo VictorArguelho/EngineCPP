@@ -6,6 +6,9 @@ void Object::start() {
 
     m_started = true;
 
+    if (m_component)
+        m_component->start();
+
     for (const auto& component : m_components)
         component->start();
 }
@@ -17,8 +20,8 @@ void Object::update() {
     if (!m_started)
         start();
 
-    if (!m_isActive)
-        return;
+    if (m_component)
+        m_component->update();
 
     for (const auto& component : m_components)
         component->update();
