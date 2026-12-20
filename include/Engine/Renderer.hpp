@@ -11,30 +11,30 @@
 #include "Graphics/Sprite.hpp"
 
 class Renderer : public Component {
-public:
-    explicit Renderer(Object* object);
+    public:
+        explicit Renderer(Object* object);
 
-    int getLayer() const;
-    void setLayer(int layer);
+        [[nodiscard]] int getLayer() const;
+        void setLayer(int layer);
 
-    sf::Vector2f getScale() const;
-    void setScale(sf::Vector2f scale);
+        [[nodiscard]] sf::Vector2f getScale() const;
+        void setScale(sf::Vector2f scale);
 
-    sf::Angle getRotation() const;
-    void setRotation(sf::Angle rotation);
+        [[nodiscard]] sf::Angle getRotation() const;
+        void setRotation(sf::Angle rotation);
 
-    sf::Color getColor() const;
-    void setColor(sf::Color color);
+        [[nodiscard]] sf::Color getColor() const;
+        void setColor(sf::Color color);
 
-    const std::string& getTextureId() const;
-    void setTexture(const std::string& textureId);
+        [[nodiscard]] const std::string& getTextureId() const;
+        void setTexture(const std::string& textureId);
 
-    sf::FloatRect getBounds() const;
+        [[nodiscard]] sf::FloatRect getBounds() const;
 
-protected:
-    void onUpdate() override;
+    protected:
+        void onUpdate() override;
 
-private:
-    Sprite* m_sprite = nullptr;
-    std::string m_textureId;
+    private:
+        Sprite* m_sprite = nullptr;
+        std::string m_textureId;
 };

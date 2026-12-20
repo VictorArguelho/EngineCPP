@@ -18,6 +18,7 @@ class Input {
         static bool isButtonJustReleased(Button button);
 
         static sf::Vector2i getMousePosition();
+        static sf::Vector2i getMouseTranslation();
         static float getMouseWheelDelta();
 
     private:
@@ -26,6 +27,8 @@ class Input {
 
         inline static std::array<bool, BUTTON_COUNT> m_currentButtons{};
         inline static std::array<bool, BUTTON_COUNT> m_previousButtons{};
+        inline static sf::Vector2i m_currentMousePosition = sf::Vector2i{ 0, 0 };
+        inline static sf::Vector2i m_lastMousePosition = sf::Vector2i{ 0, 0 };
         inline static float m_mouseWheelDelta = 0.0f;
 
         static bool isKeyboardButton(Button button);

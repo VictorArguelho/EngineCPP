@@ -6,6 +6,9 @@
 #include <SFML/Window/Mouse.hpp>
 
 void Input::update(float mouseWheelDelta) {
+    m_lastMousePosition = m_currentMousePosition;
+    m_currentMousePosition = sf::Mouse::getPosition();
+
     m_mouseWheelDelta = mouseWheelDelta;
 
     for (std::size_t i = 0; i < static_cast<std::size_t>(Button::Count); i++) {
@@ -48,7 +51,11 @@ bool Input::isButtonJustReleased(Button button) {
 }
 
 sf::Vector2i Input::getMousePosition() {
-    return sf::Mouse::getPosition();
+    return m_currentMousePosition;
+}
+
+sf::Vector2i Input::getMouseTranslation() {
+    return getMousePosition() - m_lastMousePosition;
 }
 
 float Input::getMouseWheelDelta() {

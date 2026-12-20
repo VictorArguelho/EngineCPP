@@ -1,4 +1,6 @@
 #include "Graphics/SpritesManager.hpp"
+
+#include "Graphics/Camera.hpp"
 #include  "Graphics/Sprite.hpp"
 
 Sprite *SpritesManager::createSprite(const std::string &textureId) {
@@ -28,7 +30,23 @@ void SpritesManager::drawSprites(sf::RenderWindow& window) {
         m_needSort = false;
     }
 
+    const sf::View& view = Camera::getView();
+
+    window.setView(view);
+
+    const sf::Vector2f viewSize = view.getSize();
+    const sf::Vector2f viewCenter = view.getCenter();
+
+    const sf::FloatRect cameraBounds(
+        viewCenter - viewSize / 2.f,
+        viewSize
+    );
+
     for (const auto& element : m_sprites) {
+        if (!cameraBounds.findIntersection(element->getBounds())) {
+            continue;
+        }
+
         window.draw(element->getSprite());
     }
 }

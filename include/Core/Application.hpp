@@ -7,18 +7,38 @@
 
 class Application {
 public:
-    Application(
-        unsigned int  windowSizeX,
+    static void initialize(
+        unsigned int windowSizeX,
         unsigned int windowSizeY,
         const std::string& windowName
     );
 
-    void run();
+    static void run();
+
+    static void setResizable(bool resizable);
+    static void setFullscreen(bool fullscreen);
+    static void setResolution(const sf::Vector2u& resolution);
+    static void setTitle(const std::string& title);
+
+    static bool isFullscreen();
+    static bool isResizable();
+
+    static sf::Vector2u getResolution();
+    static sf::RenderWindow& getWindow();
 
 private:
-    sf::RenderWindow m_window;
-    float m_mouseWheelDelta = 0.0f;
+    static sf::RenderWindow m_window;
 
-    void processEvents();
-    void processEvent(const sf::Event& event);
+    static std::string m_windowName;
+    static sf::Vector2u m_resolution;
+
+    static bool m_resizable;
+    static bool m_fullscreen;
+
+    static float m_mouseWheelDelta;
+
+    static void createWindow();
+
+    static void processEvents();
+    static void processEvent(const sf::Event& event);
 };

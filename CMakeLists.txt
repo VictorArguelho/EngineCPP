@@ -33,7 +33,9 @@ add_executable(LogicGatesSandbox ${SOURCES}
         src/Engine/Object.cpp
         src/Engine/Component.cpp
         src/Engine/Renderer.cpp
-        src/Game/GameStarter.cpp)
+        src/Game/GameStarter.cpp
+        src/Graphics/Camera.cpp
+        src/Game/CameraController.cpp)
 
 # Configurações do executável
 set_target_properties(LogicGatesSandbox PROPERTIES

@@ -2,6 +2,7 @@
 
 #include "Engine/ObjectsManager.hpp"
 #include "Engine/Renderer.hpp"
+#include "Game/CameraController.hpp"
 #include "Graphics/TextureManager.hpp"
 
 void GameStarter::start() {
@@ -13,10 +14,18 @@ void GameStarter::start() {
     TextureManager::load("xnor", "assets/sprites/Xnor.png");
     TextureManager::load("xor", "assets/sprites/Xor.png");
 
+    auto cameraController = ObjectsManager::createObject();
+    cameraController->addComponent<CameraController>();
+
+    createAndSprite({0.f, 0.f});
+}
+
+void GameStarter::createAndSprite(sf::Vector2f position) {
     auto object = ObjectsManager::createObject();
     auto renderer = object->addComponent<Renderer>();
 
-    object->setPosition(sf::Vector2f{ 300, 200 });
+    object->setPosition(position);
+
     renderer->setTexture("and");
     renderer->setScale(sf::Vector2f(0.2f, 0.2f));
 }
