@@ -7,8 +7,8 @@ int main() {
     TextureManager::load("and", "assets/sprites/And.png");
     Sprite* sprite = SpritesManager::createSprite("and");
 
-    sprite->setPosition(sf::Vector2f{0, 0});
-    sprite->setScale(sf::Vector2f{1, 1});
+    sprite->setPosition(sf::Vector2f{640, 360});
+    sprite->setScale(sf::Vector2f{0.2, 0.2});
 
     Application application(
         1280,

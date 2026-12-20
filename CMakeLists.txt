@@ -25,7 +25,8 @@ file(GLOB_RECURSE SOURCES
 # Executável
 add_executable(LogicGatesSandbox ${SOURCES}
         src/Graphics/Sprite.cpp
-        src/Graphics/SPritesManager.cpp)
+        src/Graphics/SPritesManager.cpp
+        src/Core/Time.cpp)
 
 # Configurações do executável
 set_target_properties(LogicGatesSandbox PROPERTIES

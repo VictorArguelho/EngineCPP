@@ -21,5 +21,4 @@ private:
     void processEvents();
     void processEvent(const sf::Event& event);
     void update();
-    void render();
 };

@@ -1,4 +1,8 @@
 #include "Core/Application.hpp"
+
+#include <iostream>
+
+#include "Core/Time.hpp"
 #include "Graphics/SpritesManager.hpp"
 
 Application::Application(
@@ -20,6 +24,7 @@ void Application::run() {
             break;
         }
 
+        Time::update();
         update();
 
         m_window.clear(sf::Color::Black);
@@ -41,9 +46,5 @@ void Application::processEvent(const sf::Event& event) {
 }
 
 void Application::update() {
-    //gameUpdate
-}
-
-void Application::render() {
-    //gameRenderer
+    std::cout << Time::getFrameCount() << ": " << Time::getFPS() << std::endl;
 }
