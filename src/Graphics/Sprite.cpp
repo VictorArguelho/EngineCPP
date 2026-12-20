@@ -3,10 +3,11 @@
 #include "Graphics/SpritesManager.hpp"
 #include "Graphics/TextureManager.hpp"
 
-Sprite::Sprite(const std::string &textureId)
+Sprite::Sprite(const std::string& textureId)
     : m_sprite(
         *TextureManager::get(textureId)
     ) {
+    updateBounds();
 }
 
 int Sprite::getLayer() const {
@@ -29,6 +30,7 @@ sf::Vector2f Sprite::getPosition() const {
 
 void Sprite::setPosition(const sf::Vector2f position) {
     m_sprite.setPosition(position);
+    updateBounds();
 }
 
 sf::Vector2f Sprite::getScale() const {
@@ -37,14 +39,16 @@ sf::Vector2f Sprite::getScale() const {
 
 void Sprite::setScale(const sf::Vector2f scale) {
     m_sprite.setScale(scale);
+    updateBounds();
 }
 
 sf::Angle Sprite::getRotation() const {
-    return  m_sprite.getRotation();
+    return m_sprite.getRotation();
 }
 
 void Sprite::setRotation(const sf::Angle rotation) {
     m_sprite.setRotation(rotation);
+    updateBounds();
 }
 
 sf::Color Sprite::getColor() const {
@@ -63,6 +67,7 @@ void Sprite::setTexture(const std::string& textureId) {
     }
 
     m_sprite.setTexture(*texture, true);
+    updateBounds();
 }
 
 const sf::Sprite& Sprite::getSprite() const {
@@ -70,5 +75,9 @@ const sf::Sprite& Sprite::getSprite() const {
 }
 
 sf::FloatRect Sprite::getBounds() const {
-    return m_sprite.getGlobalBounds();
+    return m_bounds;
+}
+
+void Sprite::updateBounds() {
+    m_bounds = m_sprite.getGlobalBounds();
 }

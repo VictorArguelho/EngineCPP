@@ -1,5 +1,7 @@
 #include "Core/Application.hpp"
 
+#include <iostream>
+
 #include "Core/Time.hpp"
 #include "Core/Input/Input.hpp"
 #include "Engine/Engine.hpp"
@@ -105,7 +107,21 @@ sf::RenderWindow& Application::getWindow() {
 void Application::run() {
     Engine::start();
 
+    sf::Clock frameClock;
+    sf::Clock updateClock;
+    sf::Clock drawClock;
+    sf::Clock displayClock;
+
+    std::uint64_t frameCounter = 0;
+
+    double updateTime = 0.0;
+    double drawTime = 0.0;
+    double displayTime = 0.0;
+    double totalFrameTime = 0.0;
+
     while (m_window.isOpen()) {
+        frameClock.restart();
+
         m_mouseWheelDelta = 0.f;
 
         processEvents();
@@ -115,13 +131,50 @@ void Application::run() {
 
         Time::update();
         Input::update(m_mouseWheelDelta);
+
+        updateClock.restart();
         Engine::update();
+        updateTime += updateClock.getElapsedTime().asMicroseconds();
 
         m_window.clear(sf::Color::Black);
 
+        drawClock.restart();
         SpritesManager::drawSprites(m_window);
+        drawTime += drawClock.getElapsedTime().asMicroseconds();
 
+        displayClock.restart();
         m_window.display();
+        displayTime += displayClock.getElapsedTime().asMicroseconds();
+
+        totalFrameTime += frameClock.getElapsedTime().asMicroseconds();
+
+        ++frameCounter;
+
+        if (frameCounter >= 120) {
+            constexpr double divisor = 120.0;
+
+            const double avgUpdate = updateTime / divisor;
+            const double avgDraw = drawTime / divisor;
+            const double avgDisplay = displayTime / divisor;
+            const double avgFrame = totalFrameTime / divisor;
+
+            std::cout
+                << "\n========== PERFORMANCE ==========\n"
+                << std::fixed << std::setprecision(3)
+                << "FPS:       " << 1000000.0 / avgFrame << '\n'
+                << "Frame:     " << avgFrame / 1000.0 << " ms\n"
+                << "Update:    " << avgUpdate / 1000.0 << " ms\n"
+                << "Draw:      " << avgDraw / 1000.0 << " ms\n"
+                << "Display:   " << avgDisplay / 1000.0 << " ms\n"
+                << "=================================\n";
+
+            frameCounter = 0;
+
+            updateTime = 0.0;
+            drawTime = 0.0;
+            displayTime = 0.0;
+            totalFrameTime = 0.0;
+        }
     }
 }
 

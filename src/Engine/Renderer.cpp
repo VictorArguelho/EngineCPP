@@ -4,15 +4,18 @@
 #include "Graphics/SpritesManager.hpp"
 
 Renderer::Renderer(Object* object)
-    : Component(object) {
-}
+    : Component(object) {}
 
 void Renderer::onUpdate() {
-    if (m_sprite == nullptr) {
+    if (m_sprite == nullptr)
         return;
-    }
 
-    m_sprite->setPosition(getObject()->getPosition());
+    Object* object = getObject();
+
+    if (!object->isPositionDirty())
+        return;
+
+    m_sprite->setPosition(object->getPosition());
 }
 
 int Renderer::getLayer() const {
@@ -20,39 +23,41 @@ int Renderer::getLayer() const {
 }
 
 void Renderer::setLayer(const int layer) {
-    if (m_sprite != nullptr) {
+    if (m_sprite != nullptr)
         m_sprite->setLayer(layer);
-    }
 }
 
 sf::Vector2f Renderer::getScale() const {
-    return m_sprite != nullptr ? m_sprite->getScale() : sf::Vector2f(1.f, 1.f);
+    return m_sprite != nullptr
+        ? m_sprite->getScale()
+        : sf::Vector2f(1.f, 1.f);
 }
 
 void Renderer::setScale(const sf::Vector2f scale) {
-    if (m_sprite != nullptr) {
+    if (m_sprite != nullptr)
         m_sprite->setScale(scale);
-    }
 }
 
 sf::Angle Renderer::getRotation() const {
-    return m_sprite != nullptr ? m_sprite->getRotation() : sf::Angle::Zero;
+    return m_sprite != nullptr
+        ? m_sprite->getRotation()
+        : sf::Angle::Zero;
 }
 
 void Renderer::setRotation(const sf::Angle rotation) {
-    if (m_sprite != nullptr) {
+    if (m_sprite != nullptr)
         m_sprite->setRotation(rotation);
-    }
 }
 
 sf::Color Renderer::getColor() const {
-    return m_sprite != nullptr ? m_sprite->getColor() : sf::Color::White;
+    return m_sprite != nullptr
+        ? m_sprite->getColor()
+        : sf::Color::White;
 }
 
 void Renderer::setColor(const sf::Color color) {
-    if (m_sprite != nullptr) {
+    if (m_sprite != nullptr)
         m_sprite->setColor(color);
-    }
 }
 
 const std::string& Renderer::getTextureId() const {
@@ -60,9 +65,8 @@ const std::string& Renderer::getTextureId() const {
 }
 
 void Renderer::setTexture(const std::string& textureId) {
-    if (m_textureId == textureId) {
+    if (m_textureId == textureId)
         return;
-    }
 
     if (m_sprite == nullptr) {
         m_sprite = SpritesManager::createSprite(textureId);
@@ -70,11 +74,12 @@ void Renderer::setTexture(const std::string& textureId) {
         m_sprite->setTexture(textureId);
     }
 
-    if (m_sprite != nullptr) {
+    if (m_sprite != nullptr)
         m_textureId = textureId;
-    }
 }
 
 sf::FloatRect Renderer::getBounds() const {
-    return m_sprite != nullptr ? m_sprite->getBounds() : sf::FloatRect();
+    return m_sprite != nullptr
+        ? m_sprite->getBounds()
+        : sf::FloatRect();
 }

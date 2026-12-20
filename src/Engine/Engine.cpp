@@ -13,7 +13,7 @@ void Engine::start() {
 }
 
 void Engine::update() {
-    std::cout << Time::getFrameCount() << ": " << Time::getFPS() << std::endl;
+    //std::cout << Time::getFrameCount() << ": " << Time::getFPS() << std::endl;
 
     ObjectsManager::update();
 }

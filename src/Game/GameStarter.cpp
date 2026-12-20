@@ -17,7 +17,17 @@ void GameStarter::start() {
     auto cameraController = ObjectsManager::createObject();
     cameraController->addComponent<CameraController>();
 
-    createAndSprite({0.f, 0.f});
+    const int X = 1000;
+    const int Y = 100;
+
+    for (int y = 0; y < Y; ++y) {
+        for (int x = 0; x < X; ++x) {
+            createAndSprite({
+                x * 350.f,
+                y * 230.f
+            });
+        }
+    }
 }
 
 void GameStarter::createAndSprite(sf::Vector2f position) {

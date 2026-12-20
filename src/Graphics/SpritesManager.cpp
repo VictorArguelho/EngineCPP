@@ -1,5 +1,7 @@
 #include "Graphics/SpritesManager.hpp"
 
+#include <iostream>
+
 #include "Graphics/Camera.hpp"
 #include  "Graphics/Sprite.hpp"
 
@@ -42,11 +44,56 @@ void SpritesManager::drawSprites(sf::RenderWindow& window) {
         viewSize
     );
 
+    static sf::Clock boundsClock;
+    static sf::Clock renderClock;
+
+    static double boundsTime = 0.0;
+    static double renderTime = 0.0;
+
+    static std::uint64_t frameCounter = 0;
+
+    std::uint64_t visibleSprites = 0;
+    std::uint64_t culledSprites = 0;
+
+    boundsClock.restart();
+
     for (const auto& element : m_sprites) {
         if (!cameraBounds.findIntersection(element->getBounds())) {
+            ++culledSprites;
             continue;
         }
 
+        ++visibleSprites;
+
+        boundsTime += boundsClock.getElapsedTime().asMicroseconds();
+
+        renderClock.restart();
+
         window.draw(element->getSprite());
+
+        renderTime += renderClock.getElapsedTime().asMicroseconds();
+
+        boundsClock.restart();
+    }
+
+    // Tempo da última verificação de bounds.
+    boundsTime += boundsClock.getElapsedTime().asMicroseconds();
+
+    ++frameCounter;
+
+    if (frameCounter >= 120) {
+        std::cout
+            << "\n========== RENDER DETAILS ==========\n"
+            << std::fixed << std::setprecision(3)
+            << "Total sprites:   " << m_sprites.size() << '\n'
+            << "Visible sprites: " << visibleSprites << '\n'
+            << "Culled sprites:  " << culledSprites << '\n'
+            << "Bounds:          " << boundsTime / 120.0 / 1000.0 << " ms\n"
+            << "Draw calls:      " << renderTime / 120.0 / 1000.0 << " ms\n"
+            << "====================================\n";
+
+        frameCounter = 0;
+        boundsTime = 0.0;
+        renderTime = 0.0;
     }
 }

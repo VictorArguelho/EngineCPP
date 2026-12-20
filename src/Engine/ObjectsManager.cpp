@@ -3,25 +3,19 @@
 void ObjectsManager::start() {
     processPendingDestroy();
 
-    std::vector<Object*> objects;
+    const std::size_t count = m_objects.size();
 
-    for (const auto& object : m_objects)
-        objects.push_back(object.get());
-
-    for (Object* object : objects)
-        object->start();
+    for (std::size_t i = 0; i < count; ++i)
+        m_objects[i]->start();
 }
 
 void ObjectsManager::update() {
     processPendingDestroy();
 
-    std::vector<Object*> objects;
+    const std::size_t count = m_objects.size();
 
-    for (const auto& object : m_objects)
-        objects.push_back(object.get());
-
-    for (Object* object : objects)
-        object->update();
+    for (std::size_t i = 0; i < count; ++i)
+        m_objects[i]->update();
 }
 
 Object* ObjectsManager::createObject() {
@@ -34,15 +28,23 @@ Object* ObjectsManager::createObject() {
 }
 
 void ObjectsManager::destroyObject(Object* object) {
+    if (object == nullptr)
+        return;
+
     m_pendingDestroy.push_back(object);
 }
 
 void ObjectsManager::processPendingDestroy() {
-    for (Object* object : m_pendingDestroy) {
-        std::erase_if(m_objects, [object](const auto& item) {
-            return item.get() == object;
-        });
-    }
+    if (m_pendingDestroy.empty())
+        return;
+
+    std::erase_if(m_objects, [](const auto& item) {
+        return std::find(
+            m_pendingDestroy.begin(),
+            m_pendingDestroy.end(),
+            item.get()
+        ) != m_pendingDestroy.end();
+    });
 
     m_pendingDestroy.clear();
 }

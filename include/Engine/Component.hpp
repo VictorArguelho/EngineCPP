@@ -9,7 +9,7 @@ public:
     void start();
     void update();
 
-    bool isActive() const;
+    [[nodiscard]] bool isActive() const;
     void setActive(bool active);
 
     [[nodiscard]] Object* getObject() const;
